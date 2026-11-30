@@ -1,75 +1,165 @@
 # PromptWiseAI
 
-**Turn rough study questions into clear, structured prompts for AI.**
+> Turn a rough question into a clear, structured prompt—ready to use with ChatGPT, Gemini, Claude, or another AI assistant.
 
-PromptWiseAI is a student-focused prompt studio. Enter a question or topic, choose a subject area, learning level, and response format, then get a ready-to-use prompt for tools such as ChatGPT, Gemini, or Claude. Optimizations can be saved in a local SQLite history.
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![License](https://img.shields.io/badge/License-Not%20specified-lightgrey)](#license)
 
-## Features
+PromptWiseAI is a local-first prompt studio for students and learners. It adds context, structure, and output instructions to a short request, evaluates prompt quality, and stores useful results in local history.
 
-- **Prompt Studio:** convert short or vague requests into structured prompts with role, task, audience, requirements, and output format.
-- **Student-focused controls:** choose a subject domain, study level, and preferred answer style.
-- **Domain detection and guidance:** identify common topics and add relevant guidance from the local JSON datasets.
-- **Prompt quality feedback:** review quality scores and suggestions alongside the optimized prompt.
-- **Prompt history:** revisit, copy, and delete saved optimizations.
-- **Student Guide:** practical advice for writing useful AI requests.
-- **Local-first storage:** saved history is kept in a SQLite database on the machine running the app.
-- **API documentation:** explore and try the endpoints through FastAPI's Swagger UI.
+The current optimizer is **template-based and runs locally**. It does not send prompts to or call an external LLM and does not require an API key.
+
+## Table of contents
+
+- [What you can do](#what-you-can-do)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [Using the app](#using-the-app)
+- [Example](#example)
+- [API reference](#api-reference)
+- [Configuration](#configuration)
+- [Project structure](#project-structure)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Privacy and data](#privacy-and-data)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
+
+## What you can do
+
+- **Improve a prompt:** Convert a short or vague request into a focused prompt with role, task, audience, requirements, and format.
+- **Choose a learning level:** Beginner, Intermediate, Advanced, or Exam Prep.
+- **Choose an output style:** Step-by-step guide, revision notes, examples and practice, or code with a walkthrough.
+- **Detect a subject automatically:** Use Auto-Detect or select General, Education, Coding, AI/ML, Business, or Research.
+- **Check quality:** Compare original and optimized prompt scores and review improvement suggestions.
+- **Keep prompt history:** Save, reopen, copy, or delete results in a local SQLite database.
+- **Browse API documentation:** Use Swagger UI at `/docs` or the OpenAPI schema at `/openapi.json`.
+- **Switch themes:** Choose light or dark mode.
 
 ## How it works
 
-1. The browser sends the prompt and selected options to the FastAPI backend.
-2. The backend detects or normalizes the subject domain and analyzes the original prompt.
-3. Domain-specific instructions and any relevant local dataset guidance are assembled into a structured prompt.
-4. The backend scores the result, generates suggestions, and saves the optimization to SQLite when requested.
-5. The frontend displays the result and refreshes the saved history.
+```text
+Your prompt + domain + level + format
+                |
+                v
+  Rule-based analysis and domain detection
+                |
+                v
+  Local templates, datasets, and quality checks
+                |
+                v
+ Optimized prompt + score + suggestions
+                |
+                v
+       Optional SQLite history
+```
 
-The current optimizer is **template- and rule-based**. It does not call an external LLM, and it does not require an API key. The generated prompt is intended to be used with the AI assistant of your choice.
+1. The browser sends your request to the FastAPI backend.
+2. The backend detects or resolves the subject domain.
+3. It analyzes the original prompt and builds a structured version from local templates and JSON guidance.
+4. It calculates quality scores and generates targeted suggestions.
+5. It optionally saves the result to SQLite.
+6. The frontend displays the result and refreshes your history.
 
 ## Quick start
 
-### Requirements
+### Prerequisites
 
-- Python 3.10 or later
+- Python 3.10 or newer
 - `pip`
+- A modern web browser
 
 ### Windows PowerShell
 
-From the project directory:
-
 ```powershell
+git clone https://github.com/kavyareddy-cmd/promptwiseai.git
+cd promptwiseai
+
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --reload
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Interactive API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+Open <http://127.0.0.1:8000>.
 
-If PowerShell prevents activation, you can run the app without activating the environment:
+If PowerShell blocks virtual-environment activation:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
 ```
 
-### macOS and Linux
+### macOS or Linux
 
 ```bash
+git clone https://github.com/kavyareddy-cmd/promptwiseai.git
+cd promptwiseai
+
 python3 -m venv .venv
 source .venv/bin/activate
+
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --reload
 ```
 
-The requirements file includes the optional model-training stack as well as the web app dependencies, so the first installation may download substantial packages.
+Open <http://127.0.0.1:8000>.
 
-## Using the API
+> The requirements include optional model-training packages such as PyTorch and Transformers. Installation can take several minutes and require substantial disk space even if you only use the web app.
+
+## Using the app
+
+1. Open **Prompt Studio**.
+2. Enter a rough question or topic.
+3. Choose **Auto-Detect** or a subject domain.
+4. Select a study level and preferred output format.
+5. Click **Optimize Prompt** or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.
+6. Review the quality scores and suggestions.
+7. Click **Copy prompt**, then paste it into your preferred AI assistant.
+
+Use **Prompt History** to reopen or delete previous results. Use **Student Guide** for practical prompt-writing tips.
+
+## Example
+
+**Your input**
+
+```text
+Explain cloud computing
+```
+
+**Selected options**
+
+- Domain: Education
+- Level: Beginner
+- Format: Step-by-step Guide
+
+**The app produces a structured prompt containing**
+
+- the role and goal of the answer
+- the target audience and learning level
+- a clear scope and set of requirements
+- real-world example requests
+- an organized, step-by-step output format
+- a quality score and suggestions for the original request
+
+## API reference
+
+FastAPI provides interactive documentation at:
+
+- Swagger UI: <http://127.0.0.1:8000/docs>
+- OpenAPI JSON: <http://127.0.0.1:8000/openapi.json>
 
 ### Optimize a prompt
 
-`POST /optimize`
+```http
+POST /optimize
+Content-Type: application/json
+```
 
 ```json
 {
@@ -81,77 +171,197 @@ The requirements file includes the optional model-training stack as well as the 
 }
 ```
 
-Supported domains are `Auto`, `General`, `Education`, `Coding`, `AI/ML`, `Business`, and `Research`. Supported study levels are `Beginner`, `Intermediate`, `Advanced`, and `Exam Prep`. Supported output styles are `Step-by-step Guide`, `Bullet Revision Notes`, `Examples & Practice`, and `Code + Walkthrough`.
+Example response fields:
 
-The response includes the optimized prompt, detected and selected domains, analysis, original and optimized scores, improvement, and suggestions.
+```json
+{
+  "original_prompt": "Explain cloud computing service models with real-world examples for my exam.",
+  "optimized_prompt": "...",
+  "domain": "Education",
+  "detected_domain": "Education",
+  "score": 88,
+  "original_score": 58,
+  "optimized_score": 88,
+  "improvement": 30,
+  "suggestions": []
+}
+```
 
-### Other endpoints
+### Supported values
 
-| Method | Endpoint | Purpose |
+| Option | Values |
+| --- | --- |
+| Domain | `Auto`, `General`, `Education`, `Coding`, `AI/ML`, `Business`, `Research` |
+| Study level | `Beginner`, `Intermediate`, `Advanced`, `Exam Prep` |
+| Output style | `Step-by-step Guide`, `Bullet Revision Notes`, `Examples & Practice`, `Code + Walkthrough` |
+
+### Core endpoints
+
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/` | Serve the PromptWiseAI frontend |
-| `GET` | `/health` | Health check |
-| `GET` | `/api/info` | Basic API information |
-| `POST` | `/optimize` | Create and optionally save an optimized prompt |
-| `POST` | `/detect-domain` | Detect the likely domain from a prompt |
-| `POST` | `/evaluate` | Analyze prompt quality |
-| `GET` | `/history` | List saved prompt optimizations |
-| `DELETE` | `/history/{record_id}` | Delete one saved optimization |
-| `DELETE` | `/history` | Clear saved history |
-| `POST` | `/api/analyze` | Auxiliary maritime demo endpoint |
+| `GET` | `/` | Serve the web interface |
+| `GET` | `/health` | Check application health |
+| `GET` | `/api/info` | Get basic application information |
+| `POST` | `/optimize` | Analyze, optimize, score, and optionally save a prompt |
+| `POST` | `/detect-domain` | Detect the likely subject domain |
+| `POST` | `/evaluate` | Run structural quality checks |
+| `GET` | `/history` | List saved optimizations |
+| `DELETE` | `/history/{record_id}` | Delete one history record |
+| `DELETE` | `/history` | Clear prompt history |
 
-Interactive request and response schemas are available at `/docs`; the OpenAPI document is at `/openapi.json`.
+### Maritime demo endpoint
 
-> **Demo endpoint note:** `/api/analyze` is a separate maritime demonstration route. It returns synthetic detections and is not part of the student prompt workflow or a real satellite/AIS analysis system.
+`POST /api/analyze` is a separate demonstration route that accepts optional SAR, optical, or AIS uploads and returns synthetic vessel detections. It is not part of the PromptWiseAI prompt workflow and does not perform real maritime analysis.
 
-## Architecture
+## Configuration
+
+### Database location
+
+By default, PromptWiseAI stores history in `prompwise_history.db` at the project root.
+
+Set `DATABASE_PATH` to use a custom SQLite file:
+
+**PowerShell**
+
+```powershell
+$env:DATABASE_PATH = "C:\data\promptwise.db"
+python -m uvicorn backend.main:app
+```
+
+**macOS/Linux**
+
+```bash
+export DATABASE_PATH="$PWD/data/promptwise.db"
+python -m uvicorn backend.main:app
+```
+
+The database schema is created automatically at startup.
+
+### Optional environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_PATH` | Override the SQLite database file location |
+| `OPENAI_API_KEY` | Read by the optional LLM service module; the current optimizer does not use it |
+| `VERCEL` | Automatically switches the default database location to `/tmp/app.db` on Vercel |
+
+## Project structure
 
 ```text
 .
 ├── backend/
 │   ├── api/          # FastAPI route handlers
-│   ├── core/         # Domain detection, prompt construction, analysis, scoring
-│   ├── database/     # SQLite connection, schema initialization, history operations
+│   ├── core/         # Domain detection, optimization, analysis, scoring
+│   ├── database/     # SQLite connection and history operations
 │   ├── schemas/      # Pydantic request and response models
-│   ├── services/     # Dataset retrieval and evaluation helpers
-│   └── main.py       # FastAPI app, lifecycle, static frontend, route registration
-├── datasets/         # Local domain-specific guidance JSON files
+│   ├── services/     # Retrieval and evaluation helpers
+│   └── main.py       # Application setup and frontend hosting
+├── datasets/         # Local domain guidance data
 ├── frontend/
-│   ├── index.html    # Prompt Studio, history, and student guide views
-│   ├── styles.css    # Responsive interface styling
-│   └── app.js        # Browser interactions and API integration
-├── tests/            # Pytest unit and API tests
-├── training/         # Optional dataset preparation, model training, and evaluation
-└── requirements.txt
+│   ├── index.html    # Prompt Studio, history, and guide views
+│   ├── styles.css    # Interface and responsive styles
+│   └── app.js        # Browser behavior and API calls
+├── tests/            # Unit and API tests
+├── training/         # Optional data preparation and model utilities
+├── pyproject.toml    # Python project metadata and Vercel entry point
+└── requirements.txt  # Runtime and test dependencies
 ```
 
-### Main components
+The files under `training/` are separate utilities. They do not control the current prompt optimization behavior.
 
-- **Frontend:** static HTML, CSS, and vanilla JavaScript served by FastAPI.
-- **API:** FastAPI endpoints validate requests with Pydantic and return JSON responses.
-- **Prompt engine:** domain-specific templates, keyword-based domain detection, rule-based quality analysis, and local dataset retrieval.
-- **Persistence:** SQLite history is initialized at application startup and stored in `prompwise_history.db` locally. On Vercel it uses `/tmp/app.db` by default; `DATABASE_PATH` can override either location. Vercel's `/tmp` storage is ephemeral and may be cleared between function instances, so it is not suitable for durable production history.
-- **Training utilities:** scripts for preparing JSON data and fine-tuning/evaluating a sequence-to-sequence model. These are separate from the current rule-based runtime optimizer.
+## Testing
 
-## Tests
-
-Install the requirements, then run:
+Run the test suite from the project root:
 
 ```powershell
 python -m pytest tests -q
 ```
 
-Or, from an activated virtual environment on macOS/Linux:
+Run a smaller test file while developing:
 
-```bash
-python -m pytest tests -q
+```powershell
+python -m pytest tests/test_api.py -q
 ```
 
-## Development notes
+The tests cover frontend routes, health checks, optimization, domain detection, history operations, scoring, and database startup failure handling.
 
-- Run the server from the project root so Python can import the `backend` package.
-- The database is local application data. Back it up before deleting it if you want to retain saved history.
-- For durable saved history on Vercel, configure a hosted database instead of relying on the temporary SQLite file.
-- The app is configured for local development. Before exposing it publicly, review CORS, authentication, rate limiting, and deployment settings.
-- No external LLM credentials are needed for the current optimizer.
+## Deployment
 
+### FastAPI server
+
+```powershell
+python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
+```
+
+### Vercel
+
+The project includes:
+
+```toml
+[tool.vercel]
+entrypoint = "backend.main:app"
+```
+
+For a public deployment, add appropriate authentication and data controls. SQLite is not a durable shared database for serverless platforms:
+
+- Vercel uses `/tmp/app.db` by default.
+- The `/tmp` directory is ephemeral.
+- History may disappear when a function instance restarts or is replaced.
+- Use a hosted database or persistent storage for production history.
+
+Before exposing the app publicly, consider CORS restrictions, authentication, rate limiting, HTTPS, request limits, logging, and database backups.
+
+## Privacy and data
+
+- Prompt history is stored locally in SQLite by default.
+- The prompt optimizer does not send your text to an external LLM.
+- No OpenAI key is required for the current optimizer.
+- Clear history from the interface or with `DELETE /history` before sharing a machine or database.
+- Back up `prompwise_history.db` if you want to preserve its contents.
+
+## Troubleshooting
+
+### `uvicorn` is not recognized
+
+Activate the virtual environment, or call Python through it directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+```
+
+### Port 8000 is already in use
+
+Run on another port:
+
+```powershell
+python -m uvicorn backend.main:app --reload --port 8001
+```
+
+Then open <http://127.0.0.1:8001>.
+
+### PowerShell does not allow script activation
+
+Use:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+Or skip activation and use `.venv\Scripts\python.exe` for commands.
+
+### The browser says the API is offline
+
+Make sure the FastAPI process is running and open <http://127.0.0.1:8000/health>. It should return:
+
+```json
+{"status":"ok"}
+```
+
+### History is missing
+
+Check `DATABASE_PATH` and verify which database file the server is using. The app can start without a database, but history routes may be unavailable until SQLite is writable.
+
+## License
+
+No license file or license declaration is currently included in this repository. Add an explicit license before redistributing or publishing the project.
