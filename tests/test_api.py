@@ -6,6 +6,7 @@ fastapi = pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
 
 from backend.database import db
+from backend import main
 from backend.main import app
 
 
@@ -31,7 +32,8 @@ def test_health_and_frontend_routes(client):
     assert r_js.status_code == 200
     assert r_info.status_code == 200
     assert r_health.status_code == 200
-    assert r_health.json()["status"] == "healthy"
+    assert r_health.json() == {"status": "ok"}
+    assert client.get("/favicon.ico").status_code == 204
 
 
 def test_optimize_endpoint_full_flow(client):
@@ -72,3 +74,17 @@ def test_history_delete_and_clear(client):
     clear_resp = client.delete("/history")
     assert clear_resp.status_code == 200
     assert client.get("/history").json()["count"] == 0
+
+
+def test_root_health_and_favicon_survive_database_startup_failure(monkeypatch, caplog):
+    def fail_database_initialization():
+        raise OSError("database unavailable")
+
+    monkeypatch.setattr(main, "initialize_database", fail_database_initialization)
+
+    with TestClient(app) as client:
+        assert client.get("/").status_code == 200
+        assert client.get("/health").json() == {"status": "ok"}
+        assert client.get("/favicon.ico").status_code == 204
+
+    assert "Database initialization failed" in caplog.text

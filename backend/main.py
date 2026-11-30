@@ -1,11 +1,12 @@
 # backend/main.py
 
 from contextlib import asynccontextmanager
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from backend.api.evaluation import router as evaluation_router
@@ -15,11 +16,15 @@ from backend.api.maritime import router as maritime_router
 from backend.database.db import initialize_database
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    initialize_database()
+    try:
+        initialize_database()
+    except Exception:
+        logger.exception("Database initialization failed; database-backed routes may be unavailable.")
     yield
 
 
@@ -69,8 +74,9 @@ def api_info():
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy",
-        "application": "PromptWiseAI",
-        "version": "2.0.0"
-    }
+    return {"status": "ok"}
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)

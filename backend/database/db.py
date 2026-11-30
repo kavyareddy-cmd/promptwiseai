@@ -10,14 +10,24 @@ BASE_DIR = os.path.dirname(
     )
 )
 
-DATABASE_PATH = os.path.join(
-    BASE_DIR,
-    "prompwise_history.db"
-)
+LOCAL_DATABASE_PATH = os.path.join(BASE_DIR, "prompwise_history.db")
+
+
+def _resolve_database_path():
+    configured_path = os.environ.get("DATABASE_PATH")
+    if configured_path:
+        return configured_path
+    if os.environ.get("VERCEL"):
+        return "/tmp/app.db"
+    return LOCAL_DATABASE_PATH
+
+
+DATABASE_PATH = _resolve_database_path()
 
 
 def get_connection():
     """Return a configured SQLite connection with Row factory."""
+    os.makedirs(os.path.dirname(os.path.abspath(DATABASE_PATH)), exist_ok=True)
     connection = sqlite3.connect(
         DATABASE_PATH,
         check_same_thread=False

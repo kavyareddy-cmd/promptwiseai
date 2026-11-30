@@ -65,3 +65,22 @@ def test_clear_history():
 
     records = get_history()
     assert len(records) == 0
+
+
+def test_initialize_database_creates_parent_directory_and_is_idempotent(tmp_path, monkeypatch):
+    database_path = tmp_path / "nested" / "app.db"
+    monkeypatch.setattr(db, "DATABASE_PATH", str(database_path))
+
+    db.initialize_database()
+    db.initialize_database()
+
+    assert database_path.is_file()
+
+
+def test_database_path_uses_vercel_tmp_unless_overridden(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.delenv("DATABASE_PATH", raising=False)
+    assert db._resolve_database_path() == "/tmp/app.db"
+
+    monkeypatch.setenv("DATABASE_PATH", "/tmp/custom.db")
+    assert db._resolve_database_path() == "/tmp/custom.db"

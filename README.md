@@ -130,7 +130,7 @@ Interactive request and response schemas are available at `/docs`; the OpenAPI d
 - **Frontend:** static HTML, CSS, and vanilla JavaScript served by FastAPI.
 - **API:** FastAPI endpoints validate requests with Pydantic and return JSON responses.
 - **Prompt engine:** domain-specific templates, keyword-based domain detection, rule-based quality analysis, and local dataset retrieval.
-- **Persistence:** SQLite history is initialized at application startup and stored in `prompwise_history.db` at the project root.
+- **Persistence:** SQLite history is initialized at application startup and stored in `prompwise_history.db` locally. On Vercel it uses `/tmp/app.db` by default; `DATABASE_PATH` can override either location. Vercel's `/tmp` storage is ephemeral and may be cleared between function instances, so it is not suitable for durable production history.
 - **Training utilities:** scripts for preparing JSON data and fine-tuning/evaluating a sequence-to-sequence model. These are separate from the current rule-based runtime optimizer.
 
 ## Tests
@@ -151,6 +151,7 @@ python -m pytest tests -q
 
 - Run the server from the project root so Python can import the `backend` package.
 - The database is local application data. Back it up before deleting it if you want to retain saved history.
+- For durable saved history on Vercel, configure a hosted database instead of relying on the temporary SQLite file.
 - The app is configured for local development. Before exposing it publicly, review CORS, authentication, rate limiting, and deployment settings.
 - No external LLM credentials are needed for the current optimizer.
 
