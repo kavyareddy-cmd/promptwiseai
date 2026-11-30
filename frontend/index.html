@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7fc" />
+  <title>PromptWiseAI — Student Prompt Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="PromptWiseAI home" data-view="studio">
+      <span class="brand-mark" aria-hidden="true">✧</span>
+      <span class="brand-copy"><strong>PromptWiseAI</strong><small>Student Prompt Studio</small></span>
+    </a>
+
+    <div class="api-status" id="api-status" role="status"><i></i><span>Checking API…</span></div>
+
+    <nav class="navigation" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-view="studio" aria-label="Prompt Studio" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">✧</span><span>Prompt Studio</span>
+      </button>
+      <button class="nav-item" type="button" data-view="history" aria-label="Prompt History">
+        <span class="nav-icon" aria-hidden="true">◷</span><span>Prompt History</span><b id="history-count">0</b>
+      </button>
+      <button class="nav-item" type="button" data-view="guide" aria-label="Student Guide">
+        <span class="nav-icon" aria-hidden="true">♧</span><span>Student Guide</span>
+      </button>
+    </nav>
+
+    <aside class="study-tip">
+      <strong>Pro Study Tip</strong>
+      <p>Include your learning level (e.g., beginner, exam prep) and output format (bullets, table, or code) to get 2× clearer answers from AI.</p>
+    </aside>
+
+    <div class="sidebar-footer">
+      <button class="footer-button" id="theme-toggle" type="button"><span aria-hidden="true">🌙</span> Dark mode</button>
+      <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API Docs ↗</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <section class="view active" id="studio-view" aria-labelledby="studio-title">
+      <div class="hero">
+        <span class="eyebrow">BUILT FOR STUDENTS &amp; LEARNERS</span>
+        <h1 id="studio-title">Turn rough ideas into A+ AI prompts</h1>
+        <p>Type a quick question or topic, pick your study level, and get a clean, structured prompt ready to paste into ChatGPT, Gemini, or Claude.</p>
+      </div>
+
+      <div class="starter-section">
+        <h2 class="section-label">TRY A QUICK STUDENT STARTER</h2>
+        <div class="starter-list">
+          <button type="button" class="starter-chip" data-prompt="Help me revise the key concepts for my upcoming exam. Include clear explanations, important definitions, and a short practice quiz." data-domain="Education">📚 Exam Revision</button>
+          <button type="button" class="starter-chip" data-prompt="Help me understand and debug this code. Explain the issue step by step, show the corrected code, and include a small example." data-domain="Coding">💻 Learn / Debug Code</button>
+          <button type="button" class="starter-chip" data-prompt="Explain this AI or machine learning concept in simple language. Include an intuitive analogy, a practical example, and key terms." data-domain="AI/ML">🤖 AI/ML Concept</button>
+          <button type="button" class="starter-chip" data-prompt="Create a research outline for this topic. Include a focused research question, key themes, credible source suggestions, and a logical structure." data-domain="Research">🔬 Research Outline</button>
+          <button type="button" class="starter-chip" data-prompt="Help me develop a concise startup pitch for this idea. Include the problem, solution, target audience, business model, and a clear value proposition." data-domain="Business">💼 Startup Pitch</button>
+        </div>
+      </div>
+
+      <form class="prompt-card" id="prompt-form">
+        <fieldset class="domain-field">
+          <legend class="field-label">SUBJECT DOMAIN</legend>
+          <div class="domain-list">
+            <button type="button" class="domain-chip" data-domain="Auto" aria-pressed="false">✨ Auto-Detect</button>
+            <button type="button" class="domain-chip" data-domain="General" aria-pressed="false">🌐 General</button>
+            <button type="button" class="domain-chip selected" data-domain="Education" aria-pressed="true">🎓 Education</button>
+            <button type="button" class="domain-chip" data-domain="Coding" aria-pressed="false">💻 Coding</button>
+            <button type="button" class="domain-chip" data-domain="AI/ML" aria-pressed="false">🤖 AI/ML</button>
+            <button type="button" class="domain-chip" data-domain="Business" aria-pressed="false">📊 Business</button>
+            <button type="button" class="domain-chip" data-domain="Research" aria-pressed="false">🔬 Research</button>
+          </div>
+        </fieldset>
+
+        <div class="select-grid">
+          <label class="form-field">
+            <span>Study Level</span>
+            <select id="study-level" name="student_level">
+              <option value="Beginner" selected>Beginner (Simple &amp; Intuitive)</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Exam Prep">Exam Prep</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Preferred Output Style</span>
+            <select id="output-style" name="output_style">
+              <option value="Step-by-step Guide" selected>Step-by-step Guide</option>
+              <option value="Bullet Revision Notes">Bullet Revision Notes</option>
+              <option value="Examples &amp; Practice">Examples &amp; Practice</option>
+              <option value="Code + Walkthrough">Code + Walkthrough</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field prompt-input-field" for="rough-prompt">
+          <span>Your Rough Prompt or Question</span>
+          <textarea id="rough-prompt" name="prompt" rows="4" placeholder="e.g., Explain cloud computing service models with real-world examples for my semester exam." required></textarea>
+        </label>
+
+        <div class="form-bottom">
+          <div class="prompt-meta"><span id="word-count">0 words</span><span aria-hidden="true">•</span><span id="char-count">0 chars</span><kbd>Press Ctrl+Enter to optimize</kbd></div>
+          <div class="form-actions">
+            <button class="secondary-button" id="clear-prompt" type="button">Clear</button>
+            <button class="primary-button" id="optimize-button" type="submit"><span>Optimize Prompt</span><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </form>
+
+      <section class="result-card hidden" id="result-card" aria-live="polite">
+        <div class="result-heading">
+          <div><span class="eyebrow">YOUR OPTIMIZED PROMPT</span><h2>Ready to use</h2></div>
+          <button class="secondary-button" id="copy-prompt" type="button">Copy prompt</button>
+        </div>
+        <div class="score-row">
+          <span class="score-pill">Quality score <strong id="quality-score"></strong></span>
+          <span class="score-pill">Original score <strong id="original-score"></strong></span>
+          <span class="score-pill">Detected domain <strong id="detected-domain"></strong></span>
+        </div>
+        <pre class="optimized-prompt" id="optimized-prompt"></pre>
+        <div class="suggestions-block" id="suggestions-block">
+          <h3>Suggestions to improve your request</h3>
+          <ul id="suggestions-list"></ul>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="history-view" aria-labelledby="history-title" hidden>
+      <header class="page-heading">
+        <div><span class="eyebrow">YOUR SAVED WORK</span><h1 id="history-title">Prompt History</h1><p>Revisit, copy, or remove your past optimized prompts.</p></div>
+        <button class="secondary-button" id="clear-history" type="button">Clear history</button>
+      </header>
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+    <section class="view" id="guide-view" aria-labelledby="guide-title" hidden>
+      <header class="page-heading">
+        <div><span class="eyebrow">GET BETTER ANSWERS</span><h1 id="guide-title">Student Guide</h1><p>A few details can make a big difference in your AI responses.</p></div>
+      </header>
+      <div class="guide-grid">
+        <article class="guide-card"><span class="guide-number">01</span><h2>Be specific</h2><p>Say exactly what you want to understand or create. Add the topic, scope, and any important context.</p></article>
+        <article class="guide-card"><span class="guide-number">02</span><h2>Share your level</h2><p>Tell the AI whether you are a beginner, studying for an exam, or ready for advanced detail.</p></article>
+        <article class="guide-card"><span class="guide-number">03</span><h2>Choose a format</h2><p>Ask for steps, revision notes, code with a walkthrough, examples, or practice questions.</p></article>
+        <article class="guide-card"><span class="guide-number">04</span><h2>Give useful context</h2><p>Mention what you already know, what you have tried, and where you are getting stuck.</p></article>
+      </div>
+      <button class="primary-button guide-action" type="button" data-view="studio">Build a prompt <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

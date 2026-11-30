@@ -1,0 +1,18 @@
+[
+  {
+    "input": "Explain machine learning",
+    "guidance": "Include the definition, types, algorithms, workflow, applications, advantages and limitations."
+  },
+  {
+    "input": "Explain neural networks",
+    "guidance": "Cover architecture, layers, weights, activation functions, training, examples and applications."
+  },
+  {
+    "input": "Build an AI project",
+    "guidance": "Define the problem, dataset, preprocessing, model, training, evaluation metrics, deployment and expected output."
+  },
+  {
+    "input": "Compare machine learning algorithms",
+    "guidance": "Compare algorithms by working principle, data requirements, strengths, weaknesses, use cases and performance."
+  }
+]

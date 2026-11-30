@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Explain a topic",
+    "guidance": "Include a clear definition, simple explanation, relevant examples and important points."
+  },
+  {
+    "input": "Write content",
+    "guidance": "Specify purpose, target audience, tone, length, key points and desired format."
+  },
+  {
+    "input": "Give recommendations",
+    "guidance": "Specify the objective, situation, preferences, constraints and criteria for recommendations."
+  }
+]

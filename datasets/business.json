@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Create a marketing plan",
+    "guidance": "Include business objectives, target audience, market analysis, strategy, channels, budget and success metrics."
+  },
+  {
+    "input": "Analyze a business",
+    "guidance": "Include business model, customers, competitors, strengths, weaknesses, opportunities, risks and recommendations."
+  },
+  {
+    "input": "Create a startup idea",
+    "guidance": "Describe the problem, solution, target users, market opportunity, revenue model, resources and validation strategy."
+  }
+]

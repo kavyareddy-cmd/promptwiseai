@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+requests
+pandas
+numpy
+scikit-learn
+sentence-transformers
+transformers
+torch
+datasets
+pytest
+httpx
+python-multipart

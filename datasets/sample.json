@@ -1,0 +1,20 @@
+[
+  {
+    "instruction": "Write exactly 3 bullet points about AI.",
+    "constraints": {
+      "bullet_count": 3
+    }
+  },
+  {
+    "instruction": "Explain cloud computing using simple English.",
+    "constraints": {
+      "simple_language": true
+    }
+  },
+  {
+    "instruction": "Explain machine learning in 5 sentences.",
+    "constraints": {
+      "sentence_count": 5
+    }
+  }
+]

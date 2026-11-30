@@ -1,0 +1,18 @@
+[
+  {
+    "input": "Write a function or algorithm",
+    "guidance": "Specify the programming language, input types, expected output, edge cases, and time/space complexity."
+  },
+  {
+    "input": "Debug code or fix an error",
+    "guidance": "Provide the error message, code snippet, expected behavior, actual behavior, and debugging steps."
+  },
+  {
+    "input": "Explain a programming concept",
+    "guidance": "Include a beginner-friendly definition, runnable code example, common mistakes, and real-world use cases."
+  },
+  {
+    "input": "Build a backend API or web app",
+    "guidance": "Define endpoints, request/response schemas, validation, error handling, database layer, and testing approach."
+  }
+]

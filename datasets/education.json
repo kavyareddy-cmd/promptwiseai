@@ -1,0 +1,18 @@
+[
+  {
+    "input": "Explain a topic",
+    "guidance": "Mention the student level, definition, examples, important points, applications and simple language."
+  },
+  {
+    "input": "Prepare exam notes",
+    "guidance": "Specify the subject, unit, important questions, definitions, diagrams and exam-oriented explanation."
+  },
+  {
+    "input": "Teach a concept",
+    "guidance": "Use step-by-step explanations, beginner-friendly examples, key concepts and a short summary."
+  },
+  {
+    "input": "Compare two topics",
+    "guidance": "Include definitions, similarities, differences, examples and a comparison table."
+  }
+]

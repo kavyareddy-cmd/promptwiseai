@@ -1,0 +1,14 @@
+[
+  {
+    "input": "Write a research paper",
+    "guidance": "Specify topic, research problem, objectives, literature review, methodology, findings, conclusion and references."
+  },
+  {
+    "input": "Conduct literature review",
+    "guidance": "Organize previous research by themes, compare approaches, identify limitations and research gaps."
+  },
+  {
+    "input": "Analyze research data",
+    "guidance": "Specify dataset, research questions, analytical methods, variables, expected results and interpretation."
+  }
+]
